@@ -1,0 +1,562 @@
+/**
+  Нормализация блочной модели
+ */
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
+
+/**
+  Убираем внутренние отступы слева тегам списков,
+  у которых есть атрибут class
+ */
+:where(ul, ol):where([class]) {
+  padding-left: 0;
+}
+
+/**
+  Убираем внешние отступы body и двум другим тегам,
+  у которых есть атрибут class
+ */
+body,
+:where(blockquote, figure, fieldset):where([class]) {
+  margin: 0;
+}
+
+/**
+  Убираем внешние отступы вертикали нужным тегам,
+  у которых есть атрибут class
+ */
+:where(
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  p,
+  ul,
+  ol,
+  dl
+):where([class]) {
+  margin-block: 0;
+}
+
+:where(dd[class]) {
+  margin-left: 0;
+}
+
+:where(fieldset[class]) {
+  padding: 0;
+  border: none;
+}
+
+/**
+  Убираем стандартный маркер маркированному списку,
+  у которого есть атрибут class
+ */
+:where(ul[class]) {
+  list-style: none;
+}
+
+:where(address[class]) {
+  font-style: normal;
+}
+
+/**
+  Обнуляем вертикальные внешние отступы параграфа,
+  объявляем локальную переменную для внешнего отступа вниз,
+  чтобы избежать взаимодействие с более сложным селектором
+ */
+p {
+  --paragraphMarginBottom: 24px;
+
+  margin-block: 0;
+}
+
+/**
+  Внешний отступ вниз для параграфа без атрибута class,
+  который расположен не последним среди своих соседних элементов
+ */
+p:where(:not([class]):not(:last-child)) {
+  margin-bottom: var(--paragraphMarginBottom);
+}
+
+
+/**
+  Упрощаем работу с изображениями и видео
+ */
+img,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/**
+  Наследуем свойства шрифт для полей ввода
+ */
+input,
+textarea,
+select,
+button {
+  font: inherit;
+}
+
+html {
+  /**
+    Пригодится в большинстве ситуаций
+    (когда, например, нужно будет "прижать" футер к низу сайта)
+   */
+  height: 100%;
+  /**
+    Убираем скачок интерфейса по горизонтали
+    при появлении / исчезновении скроллбара
+   */
+  scrollbar-gutter: stable;
+  /**
+    Плавный скролл
+   */
+  scroll-behavior: smooth;
+}
+
+body {
+  /**
+    Пригодится в большинстве ситуаций
+    (когда, например, нужно будет "прижать" футер к низу сайта)
+   */
+  min-height: 100%;
+  /**
+    Унифицированный интерлиньяж
+   */
+  line-height: 1.5;
+}
+
+/**
+  Нормализация высоты элемента ссылки при его инспектировании в DevTools
+ */
+a:where([class]) {
+  display: inline-flex;
+}
+
+/**
+  Курсор-рука при наведении на элемент
+ */
+button,
+label {
+  cursor: pointer;
+}
+
+/**
+  Убирает серую подсветку при тапе на мобильных устройствах (iOS/Android)
+ */
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/**
+  Приводим к единому цвету svg-элементы
+  (за исключением тех, у которых уже указан
+  атрибут fill со значением 'none' или начинается с 'url')
+ */
+:where([fill]:not(
+  [fill="none"],
+  [fill^="url"]
+)) {
+  fill: currentColor;
+}
+
+/**
+  Приводим к единому цвету svg-элементы
+  (за исключением тех, у которых уже указан
+  атрибут stroke со значением 'none')
+ */
+:where([stroke]:not(
+  [stroke="none"],
+  [stroke^="url"]
+)) {
+  stroke: currentColor;
+}
+
+/**
+  Чиним баг задержки смены цвета при взаимодействии с svg-элементами
+ */
+svg * {
+  transition-property: fill, stroke;
+}
+
+/**
+  Приведение рамок таблиц в классический 'collapse' вид
+ */
+:where(table) {
+  border-collapse: collapse;
+  border-color: currentColor;
+}
+
+/**
+  Удаляем все анимации и переходы для людей,
+  которые предпочитают их не использовать
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@font-face {
+    font-family: 'Roboto';
+    src: url('../fonts/Roboto-Bold.woff2') format('woff2');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Roboto';
+    src: url('../fonts/Roboto-Medium.woff2') format('woff2');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Roboto';
+    src: url('../fonts/Roboto-Regular.woff2') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+  --font-family-base: "Roboto", sans-serif;
+  --color-black: #000;
+  --color-white: #fff;
+  --color-red: rgb(212, 0, 0);
+  --color-gray: rgb(109, 109, 109);
+}
+
+html {
+  font-family: var(--font-family-base);
+  font-weight: 400;
+  font-size: 16px;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  max-width: 1200px;
+  margin-inline: auto;
+}
+
+.header {
+  background-color: var(--color-black);
+  display: block;
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 30px;
+}
+
+.logo {
+  max-width: 80px;
+}
+
+.menu__list {
+  display: flex;
+  gap: 30px;
+}
+
+.menu__link {
+  color: var(--color-white);
+  font-size: 24px;
+  transition: color 0.15s;
+}
+
+.menu__link:hover {
+  color: var(--color-gray);
+}
+
+/* hero section styles */
+
+.hero {
+  padding-top: 46px;
+}
+
+.hero__inner {
+  display: flex;
+  justify-content: center;
+}
+
+.main-content {
+  max-width: 950px;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.main-content__text {
+  max-width: 601px;
+}
+
+.hero__img {
+  max-width: 210px;
+}
+
+.hero__heading {
+  font-weight: 700;
+  font-size: 60px;
+  background-color: red;
+}
+
+.hero__title {
+  font-size: 24px;
+  margin-top: 24px;
+}
+
+/* slider styles */
+
+.logo-list img {
+  max-width: 500px;
+}
+
+.logo-slider {
+  width: 100%;
+  overflow: hidden; /* Hides the logos outside the view */
+  padding: 40px 0;
+  background: white;
+  margin-top: 20px;
+}
+
+.logo-track {
+  display: flex;
+  width: max-content; /* Allows track to be as wide as its content */
+  animation: scroll 30s linear infinite; /* Adjust time for speed */
+}
+
+.logo-list {
+  display: flex;
+  gap: 10px; /* Space between logos */
+  padding-right: 10px; /* Match the gap for seamless transition */
+}
+
+@keyframes scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); } /* Shifts exactly one full set of logos */
+}
+
+.logo-track:hover { animation-play-state: paused; }
+
+/* history section styles */
+
+.history {
+  padding-top: 60px;
+}
+
+.history__heading {
+  text-align: center;
+  text-transform: uppercase;
+  font-size: 60px;
+  padding-bottom: 40px;
+}
+
+.history__inner {
+  display: flex;
+  gap: 20px;
+}
+
+.oyama__img {
+  max-width: 400px;
+}
+
+.oyama-desc__p {
+  font-size: 24px;
+}
+
+.oyama-desc__quote {
+  margin: 20px;
+  font-size: 28px;
+}
+
+/* fkr section styles */
+
+.fkr {
+  padding-top: 60px;
+}
+
+.fkr__heading {
+  font-size: 40px;
+  text-transform: uppercase;
+}
+
+.fkr__inner {
+  padding-top: 60px;
+  width: 900px;
+  display: flex;
+  margin: 0 auto;
+  text-align: center;
+  align-items: center;
+  gap: 20px;
+  flex-direction: row-reverse;
+}
+
+.fkr__img {
+  width: 600px;
+}
+
+.fkr__desc {
+  font-size: 22px;
+}
+
+/* slider styles */
+
+.slider {
+  position: relative; 
+  width: 100%; 
+  max-width: 900px;
+  object-fit: cover; 
+  overflow: hidden;
+  margin: 40px auto; 
+}
+
+.slide { 
+  display: none; 
+  width: 100%; 
+  object-fit: cover; 
+}
+
+.active { 
+  display: block; 
+}
+
+.prev, .next { 
+  position: absolute; 
+  top: 50%; 
+  transform: translateY(-50%); 
+  background: rgba(0,0,0,0.5); 
+  color: white; 
+  border: none; 
+  padding: 10px; 
+  cursor: pointer;
+}
+
+.next { 
+  right: 0; 
+}
+
+/* footer styles */
+
+
+.footer {
+  background-color: var(--color-black);
+}
+
+.footer__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+}
+
+.footer__heading {
+  font-size: 26px;
+  color: var(--color-white);
+}
+
+.footer-contacts {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.footer__logo {
+  width: 80px;
+}
+
+.logo-anchors {
+  display: flex;
+  gap: 40px;
+}
+
+.logo-anchors img {
+  width: 30px;
+  filter: brightness(0) invert(1);
+}
+
+/* responsive styles */
+
+/* •320px •360px •768px •1024px •1400px •1920px  */
+
+.burger-checkbox {
+  position: absolute;
+  visibility: hidden;
+}
+
+.burger {
+  display: block;
+  position: relative;
+  cursor: pointer;
+  border: none;
+  background-color: transparent;
+  width: 40px;
+  height: 26px;
+}
+
+.burger::before,
+.burger::after {
+  content: "";
+  left: 0;
+  position: absolute;
+  display: block;
+  width: 100%;
+  height: 4px;
+  border-radius: 10px;
+  background-color: var(--color-white);
+}
+
+.burger::before {
+  top: 0;
+  box-shadow: 0 11px var(--color-white);
+  transition: box-shadow .3s .15s, top .3s .15s, transform .15s;
+}
+
+.burger::after {
+  bottom: 0;
+  transition: bottom .3s .15s, transform .3s;
+}
+
+.burger-checkbox:checked + .burger::before {
+  top: 11px;
+  transform: rotate(45deg);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0);
+  transition: box-shadow .15s, top .3s, transform .3s .15s;
+}
+
+.burger-checkbox:checked + .burger::after {
+  bottom: 11px;
+  transform: rotate(-45deg);
+  transition: bottom .3s, transform .3s .15s;
+}
+
+.burger__link {
+  color: pink;
+  font-weight: 700;
+  font-size: 24px;
+}
+
+.burger-list {
+  
+}
+
+
